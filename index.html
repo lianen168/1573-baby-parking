@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>1573.baby - 一往情深</title>
+    <style>
+        :root {
+            --deep-ocean: #051937;
+            --love-red: #e84118;
+            --aurora-pink: #fd79a8;
+            --shimmer-gold: #fbc531;
+            --text-light: #f5f6fa;
+            --card-glass: rgba(255, 255, 255, 0.06);
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            background: linear-gradient(180deg, #000428, #004e92);
+            color: var(--text-light);
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* 头部设计 */
+        header {
+            text-align: center;
+            padding: 5rem 1rem 2rem;
+            position: relative;
+            z-index: 10;
+        }
+
+        .title-wrapper {
+            display: flex;
+            justify-content: center;
+            align-items: baseline;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        /* 1573 动态效果：深海流光 - 象征一往情深的厚重与流动 */
+        .part-deep {
+            font-size: 5rem;
+            font-weight: 900;
+            background: linear-gradient(120deg, #00a8ff, #fbc531, #00a8ff);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: ocean-flow 4s linear infinite;
+            text-shadow: 0 0 30px rgba(0, 168, 255, 0.4);
+        }
+
+        @keyframes ocean-flow {
+            to { background-position: 200% center; }
+        }
+
+        /* .baby 动态效果：极光摇篮 - 象征温柔的呵护 */
+        .part-soft {
+            font-size: 3.5rem;
+            font-family: 'Comic Sans MS', cursive;
+            color: #fff;
+            text-shadow: 
+                0 0 10px #fd79a8,
+                0 0 20px #fd79a8,
+                0 0 40px #e84393;
+            animation: aurora-sway 5s ease-in-out infinite;
+        }
+
+        @keyframes aurora-sway {
+            0%, 100% { transform: rotate(-2deg) scale(1); filter: blur(0px); }
+            50% { transform: rotate(2deg) scale(1.05); filter: blur(0.5px); }
+        }
+
+        .subtitle {
+            margin-top: 1.5rem;
+            font-size: 1.2rem;
+            letter-spacing: 5px;
+            color: #dcdde1;
+            font-weight: 300;
+            border-top: 1px solid rgba(255,255,255,0.3);
+            border-bottom: 1px solid rgba(255,255,255,0.3);
+            padding: 10px 0;
+            display: inline-block;
+        }
+
+        /* 可视化区域 */
+        .visual-area {
+            width: 100%;
+            height: 350px;
+            position: relative;
+            background: radial-gradient(circle at center, rgba(0, 168, 255, 0.05), transparent 70%);
+            margin-bottom: 30px;
+        }
+
+        canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+
+        .visual-hint {
+            position: absolute;
+            bottom: 20px;
+            width: 100%;
+            text-align: center;
+            color: rgba(255,255,255,0.5);
+            font-size: 0.9rem;
+        }
+
+        /* 8大领域卡片 */
+        .grid-wrapper {
+            max-width: 1300px;
+            width: 90%;
+            margin: 20px auto 50px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .deep-card {
+            background: var(--card-glass);
+            border-radius: 12px;
+            padding: 30px 20px;
+            text-align: center;
+            border-left: 3px solid transparent;
+            transition: all 0.4s ease;
+            backdrop-filter: blur(5px);
+        }
+
+        .deep-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.1);
+            border-left: 3px solid var(--shimmer-gold);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+        }
+
+        .icon-box {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .card-head {
+            color: var(--shimmer-gold);
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .card-body {
+            font-size: 0.9rem;
+            line-height: 1.6;
+            color: #dcdde1;
+        }
+
+        /* 购买区域 */
+        .buy-zone {
+            width: 100%;
+            text-align: center;
+            padding: 60px 20px;
+            background: rgba(0,0,0,0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .price-display {
+            font-size: 4rem;
+            font-weight: 800;
+            color: #fff;
+            margin-bottom: 25px;
+            text-shadow: 0 5px 15px rgba(0,0,0,0.5);
+        }
+
+        .purchase-btn {
+            background: linear-gradient(90deg, #c23616, #e84118);
+            border: none;
+            padding: 18px 50px;
+            color: white;
+            font-size: 1.4rem;
+            border-radius: 4px;
+            cursor: pointer;
+            letter-spacing: 1px;
+            transition: all 0.3s;
+            position: relative;
+            z-index: 2;
+            text-decoration: none;
+            display: inline-block;
+            box-shadow: 0 0 20px rgba(232, 65, 24, 0.4);
+        }
+
+        .purchase-btn:hover {
+            background: linear-gradient(90deg, #e84118, #c23616);
+            box-shadow: 0 0 40px rgba(232, 65, 24, 0.8);
+            transform: scale(1.02);
+        }
+
+        /* 底部 */
+        footer {
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        .email-link {
+            display: inline-flex;
+            align-items: center;
+            color: #00a8ff;
+            font-size: 1.1rem;
+            padding: 10px 20px;
+            border: 1px solid rgba(0, 168, 255, 0.3);
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: rgba(0,0,0,0.2);
+        }
+
+        .email-link:hover {
+            background: rgba(0, 168, 255, 0.1);
+            color: #fff;
+            border-color: #fff;
+        }
+
+        .tooltip {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(255, 255, 255, 0.95);
+            color: #333;
+            padding: 15px 30px;
+            border-radius: 8px;
+            font-weight: bold;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s;
+            z-index: 100;
+        }
+
+        .tooltip.active {
+            opacity: 1;
+        }
+
+        @media (max-width: 600px) {
+            .part-deep { font-size: 3.5rem; }
+            .part-soft { font-size: 2.5rem; }
+            .grid-wrapper { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="title-wrapper">
+            <span class="part-deep">1573</span>
+            <span class="part-soft">.baby</span>
+        </div>
+        <div class="subtitle">一往情深 · 矢志不渝</div>
+    </header>
+
+    <div class="visual-area">
+        <canvas id="loveCanvas"></canvas>
+        <div class="visual-hint">🌊 情感汇聚 · 牵手相依 · 动态演示</div>
+    </div>
+
+    <div class="grid-wrapper">
+        <!-- 1 -->
+        <div class="deep-card">
+            <div class="icon-box">💍</div>
+            <div class="card-head">誓言铭刻</div>
+            <div class="card-body">"1573"即"一往情深"。将这四个数字作为爱情的数字墓碑，铭刻在互联网的基石之上，永不风化。</div>
+        </div>
+        <!-- 2 -->
+        <div class="deep-card">
+            <div class="icon-box">🤱</div>
+            <div class="card-head">挚爱结晶</div>
+            <div class="card-body">.baby 代表家庭的新生。这里是记录宝宝第一次微笑、第一次走路的温馨港湾，深情守护每一个瞬间。</div>
+        </div>
+        <!-- 3 -->
+        <div class="deep-card">
+            <div class="icon-box">🗝️</div>
+            <div class="card-head">私密情侣空间</div>
+            <div class="card-body">在公共社交媒体之外，建立一个完全属于你们二人的加密空间，存放只对彼此可见的"一往情深"。</div>
+        </div>
+        <!-- 4 -->
+        <div class="deep-card">
+            <div class="icon-box">🏰</div>
+            <div class="card-head">数字家族传承</div>
+            <div class="card-body">拥有一个顶级数字资产，就像拥有了数字世界的家族城堡。让这份"深情"成为可以继承的传家宝。</div>
+        </div>
+        <!-- 5 -->
+        <div class="deep-card">
+            <div class="icon-box">🎁</div>
+            <div class="card-head">周年纪念臻品</div>
+            <div class="card-body">无论是金婚还是银婚，送出"1573.baby"域名，是对伴侣"一往情深"最现代、最深刻的告白。</div>
+        </div>
+        <!-- 6 -->
+        <div class="deep-card">
+            <div class="icon-box">🌌</div>
+            <div class="card-head">元宇宙家园</div>
+            <div class="card-body">Web3 时代的家庭门牌号。未来在虚拟世界中，这是朋友和亲人找到你们温暖小家的唯一坐标。</div>
+        </div>
+        <!-- 7 -->
+        <div class="deep-card">
+            <div class="icon-box">⏳</div>
+            <div class="card-head">未来信箱</div>
+            <div class="card-body">利用域名的永久性，建立一个"未来信箱"。父母现在写下的期许，将在孩子成年那一天准时送达。</div>
+        </div>
+        <!-- 8 -->
+        <div class="deep-card">
+            <div class="icon-box">❤️</div>
+            <div class="card-head">家庭慈善基金</div>
+            <div class="card-body">以"1573"的深情名义，建立小型的家庭公益页面，记录家庭对外付出的爱，让爱在循环中升华。</div>
+        </div>
+    </div>
+
+    <div class="buy-zone">
+        <div class="price-display">$100 USD</div>
+        <button class="purchase-btn" onclick="openSpaceShip()">立即收藏此深情域名</button>
+        <p style="margin-top: 20px; color: #a4b0be; font-size: 0.9rem;">Spaceship 官方托管 · 安全无忧 · 即刻过户</p>
+    </div>
+
+    <footer>
+        <p style="margin-bottom: 15px; color: #7f8fa6;">联系卖家</p>
+        <div class="email-link" onclick="copyToClipboard()">
+            📧 joshua369x@gmail.com
+        </div>
+    </footer>
+
+    <div class="tooltip" id="copyTooltip">✅ 邮箱已复制</div>
+
+    <script>
+        // 1. 购买链接逻辑
+        function openSpaceShip() {
+            window.open('https://www.spaceship.com/s/buy/1573.baby/nPX0LtVn3Z0bsmpg', '_blank');
+        }
+
+        // 2. 复制逻辑
+        function copyToClipboard() {
+            const email = 'joshua369x@gmail.com';
+            
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(email).then(showTooltip);
+            } else {
+                // 兼容性回退
+                const textarea = document.createElement("textarea");
+                textarea.value = email;
+                textarea.style.position = "fixed";
+                textarea.style.left = "-9999px";
+                document.body.appendChild(textarea);
+                textarea.focus();
+                textarea.select();
+                try {
+                    document.execCommand('copy');
+                    showTooltip();
+                } catch (err) {
+                    console.error('复制失败', err);
+                }
+                document.body.removeChild(textarea);
+            }
+        }
+
+        function showTooltip() {
+            const tip = document.getElementById('copyTooltip');
+            tip.classList.add('active');
+            setTimeout(() => {
+                tip.classList.remove('active');
+            }, 2000);
+        }
+
+        // 3. 可视化效果：恋人牵手/双向奔赴
+        const canvas = document.getElementById('loveCanvas');
+        const ctx = canvas.getContext('2d');
+        let w, h;
+        
+        function resize() {
+            w = canvas.width = document.querySelector('.visual-area').offsetWidth;
+            h = canvas.height = document.querySelector('.visual-area').offsetHeight;
+        }
+        window.addEventListener('resize', resize);
+        resize();
+
+        class FlowParticle {
+            constructor(side) {
+                this.side = side; // 'left' or 'right'
+                this.reset();
+            }
+
+            reset() {
+                // 从左右两侧发射
+                this.x = this.side === 'left' ? -10 : w + 10;
+                this.y = Math.random() * h;
+                this.size = Math.random() * 2 + 1;
+                this.speed = Math.random() * 2 + 1;
+                
+                // 1, 5, 7, 3, ❤
+                const chars = ['1', '5', '7', '3', '❤'];
+                this.text = chars[Math.floor(Math.random() * chars.length)];
+                this.color = this.text === '❤' ? '#e84118' : '#00a8ff';
+                this.alpha = Math.random() * 0.5 + 0.2;
+                
+                // 目标是画布中心
+                this.targetX = w / 2;
+                this.targetY = h / 2;
+                
+                // 稍微错开中心，形成交织感
+                this.offsetY = (Math.random() - 0.5) * 100;
+            }
+
+            update() {
+                const dx = this.targetX - this.x;
+                const dy = (this.targetY + this.offsetY) - this.y;
+                const dist = Math.sqrt(dx*dx + dy*dy);
+
+                // 靠近中心时减速并交织
+                if (dist < 50) {
+                    this.alpha -= 0.02;
+                    this.size *= 0.95;
+                }
+
+                // 移动逻辑：趋向中心
+                this.x += (dx / dist) * this.speed;
+                this.y += (dy / dist) * this.speed;
+
+                // 简单的正弦波动，模拟流动感
+                this.y += Math.sin(this.x * 0.05) * 1;
+
+                if (this.alpha <= 0) this.reset();
+            }
+
+            draw() {
+                ctx.globalAlpha = this.alpha;
+                ctx.fillStyle = this.color;
+                ctx.font = `${this.size * 6}px Arial`;
+                ctx.fillText(this.text, this.x, this.y);
+            }
+        }
+
+        const particles = [];
+        // 初始化左右两波粒子
+        for(let i=0; i<100; i++) particles.push(new FlowParticle('left'));
+        for(let i=0; i<100; i++) particles.push(new FlowParticle('right'));
+
+        function animate() {
+            ctx.clearRect(0, 0, w, h);
+            
+            // 绘制中心发光点（象征牵手处）
+            const gradient = ctx.createRadialGradient(w/2, h/2, 0, w/2, h/2, 60);
+            gradient.addColorStop(0, 'rgba(255, 255, 255, 0.2)');
+            gradient.addColorStop(1, 'rgba(255, 255, 255, 0)');
+            ctx.fillStyle = gradient;
+            ctx.beginPath();
+            ctx.arc(w/2, h/2, 60, 0, Math.PI*2);
+            ctx.fill();
+
+            particles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+            requestAnimationFrame(animate);
+        }
+        animate();
+
+    </script>
+</body>
+</html>
