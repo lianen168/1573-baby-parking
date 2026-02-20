@@ -3,7 +3,19 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>1573.baby - 一往情深</title>
+    
+    <!-- SEO 优化部分 -->
+    <title>1573.baby - 一往情深 | 顶级情侣与家庭数字资产</title>
+    <meta name="description" content="1573即一往情深。1573.baby 是为您和爱人打造的独一无二的专属数字空间。适合用于私密情侣空间、数字家族传承、宝宝成长记录以及元宇宙家园。">
+    <meta name="keywords" content="1573.baby, 1573, 一往情深, 域名交易, 情侣域名, 家庭域名, 爱情纪念, Web3域名, 数字资产, 家族传承">
+    <meta name="author" content="1573.baby">
+    
+    <!-- Open Graph 社交媒体分享优化 -->
+    <meta property="og:title" content="1573.baby - 永不风化的一往情深">
+    <meta property="og:description" content="将这四个数字作为爱情的数字墓碑，铭刻在互联网的基石之上。立即获取这个顶级家族数字资产。">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://1573.baby">
+
     <style>
         :root {
             --deep-ocean: #051937;
@@ -13,7 +25,6 @@
             --text-light: #f5f6fa;
             --card-glass: rgba(255, 255, 255, 0.06);
         }
-
         body {
             margin: 0;
             padding: 0;
@@ -34,7 +45,6 @@
             position: relative;
             z-index: 10;
         }
-
         .title-wrapper {
             display: flex;
             justify-content: center;
@@ -55,7 +65,6 @@
             animation: ocean-flow 4s linear infinite;
             text-shadow: 0 0 30px rgba(0, 168, 255, 0.4);
         }
-
         @keyframes ocean-flow {
             to { background-position: 200% center; }
         }
@@ -65,13 +74,9 @@
             font-size: 3.5rem;
             font-family: 'Comic Sans MS', cursive;
             color: #fff;
-            text-shadow: 
-                0 0 10px #fd79a8,
-                0 0 20px #fd79a8,
-                0 0 40px #e84393;
+            text-shadow: 0 0 10px #fd79a8, 0 0 20px #fd79a8, 0 0 40px #e84393;
             animation: aurora-sway 5s ease-in-out infinite;
         }
-
         @keyframes aurora-sway {
             0%, 100% { transform: rotate(-2deg) scale(1); filter: blur(0px); }
             50% { transform: rotate(2deg) scale(1.05); filter: blur(0.5px); }
@@ -97,13 +102,11 @@
             background: radial-gradient(circle at center, rgba(0, 168, 255, 0.05), transparent 70%);
             margin-bottom: 30px;
         }
-
         canvas {
             display: block;
             width: 100%;
             height: 100%;
         }
-
         .visual-hint {
             position: absolute;
             bottom: 20px;
@@ -122,7 +125,6 @@
             grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
             gap: 25px;
         }
-
         .deep-card {
             background: var(--card-glass);
             border-radius: 12px;
@@ -132,14 +134,12 @@
             transition: all 0.4s ease;
             backdrop-filter: blur(5px);
         }
-
         .deep-card:hover {
             transform: translateY(-5px);
             background: rgba(255, 255, 255, 0.1);
             border-left: 3px solid var(--shimmer-gold);
             box-shadow: 0 10px 40px rgba(0,0,0,0.3);
         }
-
         .icon-box {
             font-size: 2.5rem;
             margin-bottom: 15px;
@@ -148,30 +148,37 @@
             align-items: center;
             justify-content: center;
         }
-
         .card-head {
             color: var(--shimmer-gold);
             font-size: 1.2rem;
             font-weight: bold;
             margin-bottom: 10px;
         }
-
         .card-body {
             font-size: 0.9rem;
             line-height: 1.6;
             color: #dcdde1;
         }
 
-        /* 购买区域 */
-        .buy-zone {
+        /* 购买与报价区域 */
+        .action-zone {
             width: 100%;
-            text-align: center;
-            padding: 60px 20px;
+            max-width: 1000px;
+            margin: 0 auto 60px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 40px;
+            padding: 40px 20px;
             background: rgba(0,0,0,0.2);
-            position: relative;
-            overflow: hidden;
+            border-radius: 16px;
+            box-sizing: border-box;
         }
-
+        
+        /* 购买版块 */
+        .buy-zone {
+            text-align: center;
+        }
         .price-display {
             font-size: 4rem;
             font-weight: 800;
@@ -179,7 +186,6 @@
             margin-bottom: 25px;
             text-shadow: 0 5px 15px rgba(0,0,0,0.5);
         }
-
         .purchase-btn {
             background: linear-gradient(90deg, #c23616, #e84118);
             border: none;
@@ -196,19 +202,97 @@
             display: inline-block;
             box-shadow: 0 0 20px rgba(232, 65, 24, 0.4);
         }
-
         .purchase-btn:hover {
             background: linear-gradient(90deg, #e84118, #c23616);
             box-shadow: 0 0 40px rgba(232, 65, 24, 0.8);
             transform: scale(1.02);
         }
 
+        /* 分割线 */
+        .divider {
+            width: 80%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+        }
+
+        /* 报价表单版块 */
+        .offer-zone {
+            width: 100%;
+            max-width: 500px;
+            background: var(--card-glass);
+            padding: 30px;
+            border-radius: 12px;
+            box-sizing: border-box;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+        .offer-title {
+            text-align: center;
+            font-size: 1.5rem;
+            color: var(--shimmer-gold);
+            margin-top: 0;
+            margin-bottom: 25px;
+            font-weight: 400;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        .form-control {
+            width: 100%;
+            padding: 14px;
+            background: rgba(0,0,0,0.3);
+            border: 1px solid rgba(255,255,255,0.1);
+            color: #fff;
+            border-radius: 6px;
+            box-sizing: border-box;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+        .form-control::placeholder {
+            color: rgba(255,255,255,0.4);
+        }
+        .form-control:focus {
+            outline: none;
+            border-color: #00a8ff;
+            background: rgba(0,0,0,0.5);
+            box-shadow: 0 0 10px rgba(0, 168, 255, 0.2);
+        }
+        .submit-btn {
+            width: 100%;
+            background: linear-gradient(90deg, #00a8ff, #0097e6);
+            border: none;
+            padding: 15px;
+            color: white;
+            font-size: 1.1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 10px;
+        }
+        .submit-btn:hover:not(:disabled) {
+            box-shadow: 0 0 20px rgba(0, 168, 255, 0.4);
+            transform: translateY(-2px);
+        }
+        .submit-btn:disabled {
+            background: #7f8fa6;
+            cursor: not-allowed;
+            opacity: 0.7;
+        }
+        #form-status {
+            text-align: center;
+            margin-top: 15px;
+            font-size: 0.95rem;
+            min-height: 20px;
+            transition: all 0.3s;
+        }
+        .status-success { color: #4cd137; }
+        .status-error { color: #e84118; }
+
         /* 底部 */
         footer {
             margin-bottom: 40px;
             text-align: center;
+            width: 100%;
         }
-
         .email-link {
             display: inline-flex;
             align-items: center;
@@ -221,13 +305,11 @@
             transition: all 0.3s;
             background: rgba(0,0,0,0.2);
         }
-
         .email-link:hover {
             background: rgba(0, 168, 255, 0.1);
             color: #fff;
             border-color: #fff;
         }
-
         .tooltip {
             position: fixed;
             top: 50%;
@@ -244,7 +326,6 @@
             transition: opacity 0.3s;
             z-index: 100;
         }
-
         .tooltip.active {
             opacity: 1;
         }
@@ -253,6 +334,7 @@
             .part-deep { font-size: 3.5rem; }
             .part-soft { font-size: 2.5rem; }
             .grid-wrapper { grid-template-columns: 1fr; }
+            .action-zone { padding: 30px 15px; }
         }
     </style>
 </head>
@@ -322,14 +404,45 @@
         </div>
     </div>
 
-    <div class="buy-zone">
-        <div class="price-display">$100 USD</div>
-        <button class="purchase-btn" onclick="openSpaceShip()">立即收藏此深情域名</button>
-        <p style="margin-top: 20px; color: #a4b0be; font-size: 0.9rem;">Spaceship 官方托管 · 安全无忧 · 即刻过户</p>
+    <!-- 交互区域：一口价 + 报价系统 -->
+    <div class="action-zone">
+        
+        <!-- 一口价直接购买 -->
+        <div class="buy-zone">
+            <div class="price-display">$100 USD</div>
+            <button class="purchase-btn" onclick="openSpaceShip()">立即收藏此深情域名</button>
+            <p style="margin-top: 20px; color: #a4b0be; font-size: 0.9rem;">Spaceship 官方托管 · 安全无忧 · 即刻过户</p>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- 无跳转报价系统 -->
+        <div class="offer-zone">
+            <h3 class="offer-title">📝 提交诚意报价</h3>
+            <form id="offerForm">
+                <div class="form-group">
+                    <input type="text" name="name" class="form-control" placeholder="您的称呼 (Name)" required>
+                </div>
+                <div class="form-group">
+                    <input type="email" name="email" class="form-control" placeholder="联系邮箱 (Email)" required>
+                </div>
+                <div class="form-group">
+                    <input type="number" name="offer_amount" class="form-control" placeholder="报价金额 USD (Offer Amount)" required>
+                </div>
+                <div class="form-group">
+                    <textarea name="message" class="form-control" rows="3" placeholder="您的留言或期望 (Message)"></textarea>
+                </div>
+                <!-- 隐藏的防垃圾邮件字段 -->
+                <input type="hidden" name="_gotcha" style="display:none !important">
+                <button type="submit" class="submit-btn" id="submitBtn">发送报价</button>
+            </form>
+            <div id="form-status"></div>
+        </div>
+
     </div>
 
     <footer>
-        <p style="margin-bottom: 15px; color: #7f8fa6;">联系卖家</p>
+        <p style="margin-bottom: 15px; color: #7f8fa6;">联系卖家直接沟通</p>
         <div class="email-link" onclick="copyToClipboard()">
             📧 joshua369x@gmail.com
         </div>
@@ -346,7 +459,6 @@
         // 2. 复制逻辑
         function copyToClipboard() {
             const email = 'joshua369x@gmail.com';
-            
             if (navigator.clipboard && window.isSecureContext) {
                 navigator.clipboard.writeText(email).then(showTooltip);
             } else {
@@ -376,11 +488,59 @@
             }, 2000);
         }
 
-        // 3. 可视化效果：恋人牵手/双向奔赴
+        // 3. 无跳转报价表单提交逻辑 (Formspree AJAX)
+        const form = document.getElementById("offerForm");
+        const statusMsg = document.getElementById("form-status");
+        const submitBtn = document.getElementById("submitBtn");
+
+        form.addEventListener("submit", async function(event) {
+            event.preventDefault();
+            
+            // 提交状态UI变更
+            submitBtn.innerText = "正在发送...";
+            submitBtn.disabled = true;
+            statusMsg.innerHTML = "";
+            statusMsg.className = "";
+
+            const data = new FormData(event.target);
+            
+            try {
+                const response = await fetch("https://formspree.io/f/xaqddlke", {
+                    method: "POST",
+                    body: data,
+                    headers: {
+                        'Accept': 'application/json'
+                    }
+                });
+                
+                if (response.ok) {
+                    statusMsg.innerHTML = "✅ 报价提交成功！我们会尽快通过邮件与您联系。";
+                    statusMsg.className = "status-success";
+                    form.reset();
+                } else {
+                    const responseData = await response.json();
+                    if (Object.hasOwn(responseData, 'errors')) {
+                        statusMsg.innerHTML = "❌ " + responseData["errors"].map(error => error["message"]).join(", ");
+                    } else {
+                        statusMsg.innerHTML = "❌ 提交失败，请稍后再试。";
+                    }
+                    statusMsg.className = "status-error";
+                }
+            } catch (error) {
+                statusMsg.innerHTML = "❌ 网络连接错误，请检查网络后重试。";
+                statusMsg.className = "status-error";
+            }
+            
+            // 恢复按钮状态
+            submitBtn.innerText = "发送报价";
+            submitBtn.disabled = false;
+        });
+
+        // 4. 可视化效果：恋人牵手/双向奔赴
         const canvas = document.getElementById('loveCanvas');
         const ctx = canvas.getContext('2d');
         let w, h;
-        
+
         function resize() {
             w = canvas.width = document.querySelector('.visual-area').offsetWidth;
             h = canvas.height = document.querySelector('.visual-area').offsetHeight;
@@ -393,49 +553,43 @@
                 this.side = side; // 'left' or 'right'
                 this.reset();
             }
-
             reset() {
                 // 从左右两侧发射
                 this.x = this.side === 'left' ? -10 : w + 10;
                 this.y = Math.random() * h;
                 this.size = Math.random() * 2 + 1;
                 this.speed = Math.random() * 2 + 1;
-                
                 // 1, 5, 7, 3, ❤
                 const chars = ['1', '5', '7', '3', '❤'];
                 this.text = chars[Math.floor(Math.random() * chars.length)];
                 this.color = this.text === '❤' ? '#e84118' : '#00a8ff';
                 this.alpha = Math.random() * 0.5 + 0.2;
-                
                 // 目标是画布中心
                 this.targetX = w / 2;
                 this.targetY = h / 2;
-                
                 // 稍微错开中心，形成交织感
                 this.offsetY = (Math.random() - 0.5) * 100;
             }
-
             update() {
                 const dx = this.targetX - this.x;
                 const dy = (this.targetY + this.offsetY) - this.y;
                 const dist = Math.sqrt(dx*dx + dy*dy);
-
+                
                 // 靠近中心时减速并交织
                 if (dist < 50) {
                     this.alpha -= 0.02;
                     this.size *= 0.95;
                 }
-
+                
                 // 移动逻辑：趋向中心
                 this.x += (dx / dist) * this.speed;
                 this.y += (dy / dist) * this.speed;
-
+                
                 // 简单的正弦波动，模拟流动感
                 this.y += Math.sin(this.x * 0.05) * 1;
 
                 if (this.alpha <= 0) this.reset();
             }
-
             draw() {
                 ctx.globalAlpha = this.alpha;
                 ctx.fillStyle = this.color;
@@ -456,6 +610,7 @@
             const gradient = ctx.createRadialGradient(w/2, h/2, 0, w/2, h/2, 60);
             gradient.addColorStop(0, 'rgba(255, 255, 255, 0.2)');
             gradient.addColorStop(1, 'rgba(255, 255, 255, 0)');
+            
             ctx.fillStyle = gradient;
             ctx.beginPath();
             ctx.arc(w/2, h/2, 60, 0, Math.PI*2);
@@ -468,7 +623,6 @@
             requestAnimationFrame(animate);
         }
         animate();
-
     </script>
 </body>
 </html>
